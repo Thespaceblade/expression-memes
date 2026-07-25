@@ -1,0 +1,61 @@
+---
+description: Feature-branch git workflow — keep main clean, merge only after approval
+alwaysApply: true
+---
+
+# Git workflow (feature branches only)
+
+## Hard rules
+
+- **Never commit to `main`.** All work happens on a feature branch.
+- **Never push to `main`.** Never merge to `main` unless the user explicitly approves that merge.
+- **One clear scope per branch.** Do not mix unrelated changes on the same branch.
+- Before coding, state the scope in one sentence and get alignment if unclear.
+- After the user approves the changes, open a PR (or merge only if they explicitly say to merge). Do not merge unprompted.
+
+## Branch naming (strict)
+
+Format: `<type>/<short-kebab-description>`
+
+| Type | Use for |
+|------|---------|
+| `feature/` | New behavior or capability |
+| `fix/` | Bug fix |
+| `chore/` | Tooling, deps, docs-only, repo hygiene |
+| `refactor/` | Internal cleanup with no user-facing change |
+
+Rules for the description:
+
+- Lowercase kebab-case only (`a-z`, `0-9`, hyphens)
+- 2–6 words, specific, no filler (`update`, `changes`, `wip`)
+- No personal names, dates, or ticket spam unless the user asks
+
+Examples:
+
+- `feature/add-tongue-out-expression`
+- `feature/custom-expression-image-map`
+- `fix/webcam-permission-error`
+- `chore/add-git-workflow-rules`
+
+Forbidden: `feature/stuff`, `Jason-branch`, `main2`, `fix`, `feature/Feature_Add_Tongue`
+
+## Workflow every change
+
+1. Confirm scope (one sentence).
+2. Create and switch to a correctly named branch from up-to-date `main`:
+   `git checkout main && git pull && git checkout -b <type>/<short-kebab-description>`
+3. Implement only that scope. Commit on the feature branch.
+4. Push the feature branch: `git push -u origin HEAD`
+5. Open a PR into `main` with a short summary of the scope.
+6. **Stop.** Wait for the user to review and approve.
+7. Merge only after explicit approval (`approve`, `merge it`, `LGTM`, etc.).
+
+## Commits
+
+- Commit on the feature branch only.
+- Prefer small, scoped commits that match the branch purpose.
+- Do not commit secrets, `.venv/`, or downloaded `models/`.
+
+## If already on `main` by mistake
+
+- Do not commit there. Move work to a feature branch first (`git checkout -b ...` then commit), or stash → branch → apply.

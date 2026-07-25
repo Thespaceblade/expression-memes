@@ -27,10 +27,22 @@ python main.py
 Two windows: **You** (webcam) and **Meme**.  
 Keys: `q` quit · `r` random meme for the same emotion
 
-Drop images into `memes/happy/`, `memes/sad/`, `memes/angry/`, `memes/surprised/`, `memes/neutral/`.
+Drop images into:
 
-| Face-ish cue | Emotion |
+```
+memes/happy/
+memes/sad/
+memes/angry/
+memes/surprised/
+memes/tongue_out/
+memes/neutral/
+```
+
+Supports `.png`, `.jpg`, `.jpeg`, `.webp`.
+
+| Face-ish cue | Expression |
 |---|---|
+| Tongue out | tongue_out |
 | Smile | happy |
 | Open jaw + wide eyes | surprised |
 | Brow down + frown | angry |
