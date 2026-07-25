@@ -3,3 +3,7 @@ models/
 __pycache__/
 *.pyc
 .DS_Store
+
+# Personal reference photos — keep local only
+refs/*
+!refs/README.md
