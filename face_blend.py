@@ -1,5 +1,5 @@
 """
-Face similarity blend — no labels needed.
+Nicolette Face-inator — face similarity blend (no labels needed).
 
 1. Drop any face photos into refs/ (memes, selfies, whatever)
 2. Run this script
@@ -384,7 +384,7 @@ def main() -> None:
             display,
             f"{status} | thr={threshold:.2f}  (+/- thr  [/] blend  b toggle)",
         )
-        cv2.imshow("Face Blend", display)
+        cv2.imshow("Nicolette Face-inator", display)
         if match_panel is not None:
             draw_label(match_panel, "matched ref")
             cv2.imshow("Matched Ref", match_panel)

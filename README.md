@@ -1,6 +1,8 @@
-# Expression Memes
+# Nicolette Face-inator
 
-Two ways to play:
+Webcam face matching and blending — make a face, get Nicolette'd.
+
+Two modes:
 
 1. **`main.py`** — labeled emotion folders → meme popup  
 2. **`face_blend.py`** — drop unlabeled face photos → live similarity match → blend that photo onto your face
@@ -8,7 +10,7 @@ Two ways to play:
 ## Setup (one time)
 
 ```bash
-cd "/Users/jasoncharwin/Personal Code Projects/Computer Vision/Untitled"
+cd "/Users/jasoncharwin/Personal Code Projects/Computer Vision/nicolette-face-inator"
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt

@@ -1,5 +1,5 @@
 """
-Expression Memes — webcam face → emotion → meme popup
+Nicolette Face-inator — webcam face → emotion → meme popup
 
 How it works (simple version):
 1. Open your webcam
@@ -227,11 +227,11 @@ def main() -> None:
 
         draw_label(frame, f"emotion: {detected}   (stable: {current_emotion})")
 
-        cv2.imshow("You", frame)
+        cv2.imshow("Nicolette Face-inator — You", frame)
         if meme_img is not None:
             captioned = meme_img.copy()
             draw_label(captioned, f"meme: {current_emotion}")
-            cv2.imshow("Meme", captioned)
+            cv2.imshow("Nicolette Face-inator — Meme", captioned)
 
         key = cv2.waitKey(1) & 0xFF
         if key == ord("q"):
