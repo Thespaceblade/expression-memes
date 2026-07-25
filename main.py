@@ -4,8 +4,8 @@ Expression Memes — webcam face → emotion → meme popup
 How it works (simple version):
 1. Open your webcam
 2. MediaPipe estimates facial "blendshapes" (smile, frown, open jaw, etc.)
-3. We map those scores to an emotion: happy / sad / angry / surprised / neutral
-4. When the emotion stays stable for a moment, a meme window pops up
+3. We map those scores to an expression: happy / sad / angry / surprised / tongue_out / neutral
+4. When the expression stays stable for a moment, a meme window pops up
 
 Controls:
   q  — quit
@@ -43,7 +43,7 @@ STABLE_FRAMES_NEEDED = 12
 # Webcam index (0 is usually the built-in camera)
 CAMERA_INDEX = 0
 
-EMOTIONS = ("happy", "sad", "angry", "surprised", "neutral")
+EMOTIONS = ("happy", "sad", "angry", "surprised", "tongue_out", "neutral")
 
 
 # ---------------------------------------------------------------------------
@@ -92,9 +92,10 @@ def blendshape_map(blendshapes) -> dict[str, float]:
 
 def emotion_from_blendshapes(scores: dict[str, float]) -> str:
     """
-    Rough emotion guess from facial muscle scores.
+    Rough expression guess from facial muscle scores.
     Not perfect — good enough for a fun meme project.
     """
+    tongue = scores.get("tongueOut", 0.0)
     smile = (
         scores.get("mouthSmileLeft", 0.0) + scores.get("mouthSmileRight", 0.0)
     ) / 2
@@ -109,7 +110,9 @@ def emotion_from_blendshapes(scores: dict[str, float]) -> str:
         scores.get("eyeWideLeft", 0.0) + scores.get("eyeWideRight", 0.0)
     ) / 2
 
-    # Order matters: check strong expressions first
+    # Order matters: check strong / unique expressions first
+    if tongue > 0.35:
+        return "tongue_out"
     if smile > 0.45:
         return "happy"
     if jaw_open > 0.35 and eye_wide > 0.2:

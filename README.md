@@ -34,15 +34,19 @@ memes/happy/
 memes/sad/
 memes/angry/
 memes/surprised/
+memes/tongue_out/
 memes/neutral/
 ```
 
 Supports `.png`, `.jpg`, `.jpeg`, `.webp`.
 
-## Emotions it looks for
+Give the app one (or more) images per expression folder — when your face is close to that expression, it shows that image.
 
-| Face-ish cue | Emotion |
+## Expressions it looks for
+
+| Face-ish cue | Expression |
 |---|---|
+| Tongue out | tongue_out |
 | Smile | happy |
 | Open jaw + wide eyes | surprised |
 | Brow down + frown | angry |

@@ -14,6 +14,7 @@ EMOTIONS = {
     "sad": (80, 120, 200),
     "angry": (200, 60, 60),
     "surprised": (180, 100, 255),
+    "tongue_out": (255, 140, 180),
     "neutral": (160, 160, 160),
 }
 
@@ -22,6 +23,7 @@ CAPTIONS = {
     "sad": "WHEN IT'S A\nSEMICOLON",
     "angry": "WHEN PYTHON\nSAYS IndentationError",
     "surprised": "WAIT...\nTHAT WORKED?!",
+    "tongue_out": "BLEP\nMODE ACTIVATED",
     "neutral": "STARING AT THE\nSCREEN AGAIN",
 }
 
