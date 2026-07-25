@@ -1,31 +1,31 @@
-# Expression Memes
+# Nicolette Face-inator
 
-Webcam reads your face → guesses an emotion → pops up a matching meme.
+Webcam face matching and blending — make a face, get Nicolette'd.
+
+Two modes:
+
+1. **`main.py`** — labeled emotion folders → meme popup  
+2. **`face_blend.py`** — drop unlabeled face photos → live similarity match → blend that photo onto your face
 
 ## Setup (one time)
 
 ```bash
-cd "/Users/jasoncharwin/Personal Code Projects/Computer Vision/Untitled"
+cd "/Users/jasoncharwin/Personal Code Projects/Computer Vision/nicolette-face-inator"
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 python make_placeholder_memes.py
 ```
 
-## Run
+## Mode A — emotion memes
 
 ```bash
 source .venv/bin/activate
 python main.py
 ```
 
-Two windows open:
-- **You** — your webcam (mirrored)
-- **Meme** — image for your current expression
-
-Keys: `q` quit · `r` random new meme for the same emotion
-
-## Add your own memes
+Two windows: **You** (webcam) and **Meme**.  
+Keys: `q` quit · `r` random meme for the same emotion
 
 Drop images into:
 
@@ -40,10 +40,6 @@ memes/neutral/
 
 Supports `.png`, `.jpg`, `.jpeg`, `.webp`.
 
-Give the app one (or more) images per expression folder — when your face is close to that expression, it shows that image.
-
-## Expressions it looks for
-
 | Face-ish cue | Expression |
 |---|---|
 | Tongue out | tongue_out |
@@ -53,4 +49,26 @@ Give the app one (or more) images per expression folder — when your face is cl
 | Frown / inner brows up | sad |
 | Otherwise | neutral |
 
-It's intentionally simple (blendshapes, not a big ML model), so lighting and big exaggerated faces work best.
+## Mode B — unlabeled face blend (no labeling)
+
+1. Drop any face photos into `refs/` (no folders, no names required)
+2. Run:
+
+```bash
+source .venv/bin/activate
+python face_blend.py
+```
+
+When your expression is similar enough to a ref, that image is warped onto your face and blended.
+
+Keys:
+
+| Key | Action |
+|-----|--------|
+| `q` | quit |
+| `+` / `-` | harder / easier to trigger a match |
+| `[` / `]` | weaker / stronger blend |
+| `b` | toggle blend on/off |
+| `s` | print similarity scores for every ref |
+
+Tip: clear face photos work best (one face, front-facing, good light).
